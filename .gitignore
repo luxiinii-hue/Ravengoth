@@ -1,0 +1,42 @@
+# Unity generated
+RavenGoth/[Ll]ibrary/
+RavenGoth/[Tt]emp/
+RavenGoth/[Oo]bj/
+RavenGoth/[Bb]uild/
+RavenGoth/[Bb]uilds/
+RavenGoth/[Ll]ogs/
+RavenGoth/[Uu]serSettings/
+RavenGoth/[Mm]emoryCaptures/
+RavenGoth/[Rr]ecordings/
+
+# IDE
+.vs/
+.vscode/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Potential Assets - keep tracked but these are source/raw
+# Potential Assets/
+
+# Tool outputs
+tools/__pycache__/
