@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824c03666c92e848831d5650969797a, type: 3}
+  m_Name: Aiza_Data
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: "A\xEFza"
+  portrait: {fileID: 21300000, guid: bcd3c9d171e503347b6df5c32e3c7175, type: 3}
+  gameplaySprite: {fileID: 21300000, guid: bcd3c9d171e503347b6df5c32e3c7175, type: 3}
+  moveSpeed: 5
+  dashSpeed: 15
+  dashDuration: 0.15
+  dashCooldown: 1.5
+  maxHealth: 80
+  healthRegenPerSecond: 0
+  resourceType: 0
+  maxResource: 100
+  resourceRegenPerSecond: 3
+  autoAttackDamage: 12
+  autoAttackRate: 3
+  autoAttackProjectileSpeed: 12
+  autoAttackRange: 10
