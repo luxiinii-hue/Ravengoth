@@ -87,7 +87,7 @@ Located in `docs/superpowers/plans/`. Read the master plan first for the full pi
 | 04 | `2026-03-13-04-characters.md` | **COMPLETE** — Both characters wired and tested in editor |
 | 05 | `2026-03-13-05-enemy-system.md` | **COMPLETE** — 4 enemy types, 5 waves, point-budget spawning, soft collision |
 | 06 | `2026-03-13-06-camp-hub.md` | **IN PROGRESS** — Scripts + scene created, building clicks work. Remaining: Enter Battle flow, full Camp↔Gameplay loop, UI polish |
-| 07 | `2026-03-13-07-level-generation.md` | **IN PROGRESS** — DistrictData SO, LevelGenerator (BSP), PropPlacer, DistrictManager scripts written. 15 new gothic props generated. Remaining: tile assets, district SOs, scene wiring, colliders, testing |
+| 07 | `2026-03-13-07-level-generation.md` | **COMPLETE** — BSP level gen, 4 districts with themed tiles, prop placement, wall colliders, enemy spawn integration |
 | 08 | `2026-03-13-08-ui-polish.md` | Not started — HUD, menus, audio, VFX, game feel. Art assets prepared: 278 gothic-recolored UI bar/cooldown/frame sprites, 15 graveyard environment pieces, 23 pickup/loot sprites |
 
 ## Starting Characters

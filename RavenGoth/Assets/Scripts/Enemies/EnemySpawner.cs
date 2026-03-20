@@ -42,6 +42,7 @@ public class EnemySpawner : MonoBehaviour
     {
         _playerTransform = player;
         _currentWaveIndex = 0;
+        Debug.Log($"[EnemySpawner] StartSpawning called. Waves: {(waves != null ? waves.Length : 0)}, Player at: {player.position}");
         StartCoroutine(WaveLoop());
     }
 
@@ -116,8 +117,19 @@ public class EnemySpawner : MonoBehaviour
         }
         else
         {
+            if (enemyPrefab == null)
+            {
+                Debug.LogError("[EnemySpawner] enemyPrefab is null!");
+                return;
+            }
             var obj = Instantiate(enemyPrefab, spawnPos, Quaternion.identity, transform);
             enemy = obj.GetComponent<EnemyBase>();
+            if (enemy == null)
+            {
+                Debug.LogError("[EnemySpawner] Spawned object has no EnemyBase component!");
+                Destroy(obj);
+                return;
+            }
         }
 
         enemy.Initialize(data);
@@ -127,6 +139,7 @@ public class EnemySpawner : MonoBehaviour
         if (ai != null) ai.Initialize(_playerTransform);
 
         _activeEnemyCount++;
+        Debug.Log($"[EnemySpawner] Spawned {data.enemyName} at {spawnPos}. Active: {_activeEnemyCount}");
     }
 
     private void HandleEnemyDeath(EnemyBase enemy)

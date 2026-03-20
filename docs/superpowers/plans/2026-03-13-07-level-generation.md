@@ -397,9 +397,9 @@ Created `GameplayInitializer.cs` that:
 Added `autoStart` flag to EnemySpawner (set to false in scene). GameplayInitializer controls spawn timing.
 GameplayInitializer GameObject added to Gameplay scene with all 4 district references and EnemySpawner reference.
 
-- [ ] **Step 4: Test** — verify generated levels are playable, rooms are connected, walls block movement, enemies spawn in rooms
+- [x] **Step 4: Test** — verified: levels generate, rooms connected, walls block, player spawns inside, enemies spawn on floor tiles, props placed
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ---
 

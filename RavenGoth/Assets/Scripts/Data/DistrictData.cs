@@ -27,6 +27,6 @@ public class DistrictData : ScriptableObject
     public int baseBudgetPerRoom = 6;
 
     [Header("Props")]
-    public GameObject[] propPrefabs;
+    public Sprite[] propSprites;
     public float propDensity = 0.05f;
 }

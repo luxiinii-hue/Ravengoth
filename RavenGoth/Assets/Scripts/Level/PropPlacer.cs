@@ -3,12 +3,11 @@ using System.Collections.Generic;
 
 /// <summary>
 /// Places environmental props in generated rooms.
-/// Props are placed on open floor tiles with some margin from walls.
+/// Creates simple SpriteRenderer GameObjects from district sprite arrays,
+/// so props can be assigned as Sprites directly (no prefab creation needed).
 /// </summary>
 public class PropPlacer : MonoBehaviour
 {
-    [SerializeField] private Transform propContainer;
-
     private List<GameObject> _spawnedProps = new List<GameObject>();
 
     public void ClearProps()
@@ -22,9 +21,7 @@ public class PropPlacer : MonoBehaviour
 
     public void PlaceProps(List<RectInt> rooms, HashSet<Vector2Int> floorPositions, DistrictData district)
     {
-        if (district.propPrefabs == null || district.propPrefabs.Length == 0) return;
-
-        Transform parent = propContainer != null ? propContainer : transform;
+        if (district.propSprites == null || district.propSprites.Length == 0) return;
 
         foreach (var room in rooms)
         {
@@ -37,11 +34,18 @@ public class PropPlacer : MonoBehaviour
                 {
                     if (Random.value < district.propDensity)
                     {
-                        var prefab = district.propPrefabs[Random.Range(0, district.propPrefabs.Length)];
-                        var prop = Instantiate(prefab,
-                            new Vector3(x + 0.5f, y + 0.5f, 0f),
-                            Quaternion.identity, parent);
-                        _spawnedProps.Add(prop);
+                        var sprite = district.propSprites[Random.Range(0, district.propSprites.Length)];
+                        if (sprite == null) continue;
+
+                        var propObj = new GameObject(sprite.name);
+                        propObj.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0f);
+                        propObj.transform.SetParent(transform);
+
+                        var sr = propObj.AddComponent<SpriteRenderer>();
+                        sr.sprite = sprite;
+                        sr.sortingOrder = -2; // above floor (-10), below entities (0)
+
+                        _spawnedProps.Add(propObj);
                     }
                 }
             }

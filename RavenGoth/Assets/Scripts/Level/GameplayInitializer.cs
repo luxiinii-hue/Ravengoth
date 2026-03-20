@@ -66,6 +66,17 @@ public class GameplayInitializer : MonoBehaviour
         Vector3 spawnPos = _levelGenerator.Generate(district);
         playerTransform.position = spawnPos;
 
+        // Teleport Rigidbody2D directly — setting transform.position alone
+        // can be overridden by physics on the next FixedUpdate
+        var playerRb = playerTransform.GetComponent<Rigidbody2D>();
+        if (playerRb != null)
+        {
+            playerRb.position = spawnPos;
+            playerRb.linearVelocity = Vector2.zero;
+        }
+
+        Debug.Log($"[GameplayInitializer] Player spawned at {spawnPos} (room center of {_levelGenerator.Rooms[0]})");
+
         // Set camera background
         if (Camera.main != null)
             Camera.main.backgroundColor = district.ambientColor;
