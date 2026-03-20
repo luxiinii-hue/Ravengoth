@@ -141,9 +141,33 @@ public class EnemySpawner : MonoBehaviour
     {
         if (_playerTransform == null) return Vector2.zero;
 
-        float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
-        float distance = Random.Range(spawnRadiusInner, spawnRadius);
-        Vector2 offset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
-        return (Vector2)_playerTransform.position + offset;
+        // Try to find a valid floor position; fall back to radius-based after max attempts
+        var levelGen = FindFirstObjectByType<LevelGenerator>();
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
+            float distance = Random.Range(spawnRadiusInner, spawnRadius);
+            Vector2 offset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+            Vector2 pos = (Vector2)_playerTransform.position + offset;
+
+            if (levelGen == null || levelGen.FloorPositions == null || levelGen.FloorPositions.Count == 0)
+                return pos;
+
+            // Check if this position is on a floor tile
+            Vector2Int tilePos = new Vector2Int(Mathf.FloorToInt(pos.x), Mathf.FloorToInt(pos.y));
+            if (levelGen.FloorPositions.Contains(tilePos))
+                return pos;
+        }
+
+        // Fallback: pick a random floor tile away from the player
+        if (levelGen != null && levelGen.Rooms != null && levelGen.Rooms.Count > 1)
+        {
+            var room = levelGen.Rooms[Random.Range(1, levelGen.Rooms.Count)];
+            return new Vector2(
+                room.x + room.width / 2f,
+                room.y + room.height / 2f);
+        }
+
+        return (Vector2)_playerTransform.position + Vector2.right * spawnRadiusInner;
     }
 }

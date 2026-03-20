@@ -89,19 +89,19 @@ public class GameplayInitializer : MonoBehaviour
         _grid = gridObj.AddComponent<Grid>();
         _grid.cellSize = new Vector3(1, 1, 0);
 
-        // Floor tilemap (sorting order 0)
+        // Floor tilemap (behind characters/enemies)
         var floorObj = new GameObject("FloorTilemap");
         floorObj.transform.SetParent(gridObj.transform);
         _floorTilemap = floorObj.AddComponent<Tilemap>();
         var floorRenderer = floorObj.AddComponent<TilemapRenderer>();
-        floorRenderer.sortingOrder = 0;
+        floorRenderer.sortingOrder = -10;
 
-        // Wall tilemap (sorting order 1, with collider)
+        // Wall tilemap (behind characters but above floor, with collider)
         var wallObj = new GameObject("WallTilemap");
         wallObj.transform.SetParent(gridObj.transform);
         _wallTilemap = wallObj.AddComponent<Tilemap>();
         var wallRenderer = wallObj.AddComponent<TilemapRenderer>();
-        wallRenderer.sortingOrder = 1;
+        wallRenderer.sortingOrder = -5;
 
         // Add collider so walls block movement
         var wallCollider = wallObj.AddComponent<TilemapCollider2D>();
