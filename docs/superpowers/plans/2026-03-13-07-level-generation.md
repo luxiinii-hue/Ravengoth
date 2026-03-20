@@ -12,6 +12,21 @@
 
 ---
 
+## Generated Props (2026-03-19)
+
+15 gothic props generated via Replicate and imported to `Assets/Art/Environment/Props/`:
+
+| Subdirectory | Props |
+|---|---|
+| City/ | GothicFountain, GargoyleStatue, GothicBrazier, HangingLantern, BrokenPillar, RavenPerch, GothicCandelabra, TorchSconce, GothicArchway, RuinedMarketStall |
+| Catacomb/ | WoodenCoffin, SkullPile, BonePile |
+| Sewer/ | SewerGrate |
+| Interior/ | DarkBookshelf |
+
+All configured as Sprite type with point filtering, PPU 100. Ready to be used as prop prefabs in DistrictData.
+
+---
+
 ## File Map
 
 | Action | Path | Responsibility |
@@ -27,7 +42,7 @@
 
 ### Task 1: District data definition
 
-- [ ] **Step 1: Write DistrictData**
+- [x] **Step 1: Write DistrictData**
 
 ```csharp
 // Assets/Scripts/Data/DistrictData.cs
@@ -71,7 +86,7 @@ public class DistrictData : ScriptableObject
 
 ### Task 2: Room-based level generator
 
-- [ ] **Step 1: Write LevelGenerator using BSP (Binary Space Partition)**
+- [x] **Step 1: Write LevelGenerator using BSP (Binary Space Partition)**
 
 ```csharp
 // Assets/Scripts/Level/LevelGenerator.cs
@@ -265,7 +280,7 @@ public class LevelGenerator : MonoBehaviour
 }
 ```
 
-- [ ] **Step 2: Write PropPlacer**
+- [x] **Step 2: Write PropPlacer**
 
 ```csharp
 // Assets/Scripts/Level/PropPlacer.cs
@@ -302,7 +317,7 @@ public class PropPlacer : MonoBehaviour
 
 ### Task 3: District manager and progression
 
-- [ ] **Step 1: Write DistrictManager**
+- [x] **Step 1: Write DistrictManager**
 
 ```csharp
 // Assets/Scripts/Level/DistrictManager.cs
@@ -350,29 +365,37 @@ public class DistrictManager : MonoBehaviour
 
 Unity Editor task.
 
-- [ ] **Step 1: Create simple tile assets**
+- [x] **Step 1: Create simple tile assets**
 
-Using Unity's Tile palette or programmatic tiles:
-- Dark stone floor tile (gray/purple)
-- Dark stone wall tile (darker, with simple edge detail)
-- Sewer floor tile (greenish-gray)
-- Market cobblestone tile (brown-gray)
+Created at `Assets/Art/Tiles/Districts/` with 32x32 procedural textures:
+- CatacombFloor (dark purple stone) + CatacombWall
+- MarketFloor (brown cobblestone) + MarketWall
+- SewerFloor (greenish gray) + SewerWall
+- CathedralFloor (gray-purple) + CathedralWall
 
-These can be very simple — single-color with slight variation. Create at `Assets/Art/Tiles/`.
+All have subtle per-pixel variation, cracks on floors, darkened edges on walls.
 
-- [ ] **Step 2: Create DistrictData SOs**
+- [x] **Step 2: Create DistrictData SOs**
 
-At `Assets/ScriptableObjects/Districts/`:
-- `Catacombs.asset`: dark purple tones, zombie + skeleton enemies, dense rooms
-- `MarketRuin.asset`: brown/gray tones, mixed enemies, larger rooms
-- `Sewer.asset`: green tones, swarm enemies, corridor-heavy
+Created at `Assets/ScriptableObjects/Districts/`:
+- `Catacombs.asset`: dark purple tones, VampireCrawling + VampireGhoul, dense small rooms (6-12), narrow corridors
+- `MarketRuin.asset`: brown/gray tones, VampireStanding + VampireCrawling + FatFly, larger rooms (10-20), wide corridors
+- `Sewers.asset`: green tones, VampireCrawling + FatFly, many small rooms (5-10), narrow corridors
+- `CathedralApproach.asset`: gray-purple tones, VampireStanding + VampireGhoul + FatFly, few large rooms (12-24)
 
-- [ ] **Step 3: Wire LevelGenerator into Gameplay scene**
+Also created Unity Tile assets (`.asset`) for each floor/wall sprite, with wall tiles having Grid collider type.
 
-Replace the flat ground with generated tilemap level:
-1. Add Grid + Tilemap GameObjects (Floor layer, Wall layer)
-2. Add LevelGenerator, PropPlacer, DistrictManager
-3. Configure wall tilemap collider (TilemapCollider2D) so player and enemies can't walk through walls
+- [x] **Step 3: Wire LevelGenerator into Gameplay scene**
+
+Created `GameplayInitializer.cs` that:
+1. Creates Grid + Tilemap hierarchy at runtime (Floor + Wall layers)
+2. Adds TilemapCollider2D + CompositeCollider2D on walls for blocking movement
+3. Generates level via LevelGenerator, positions player at spawn
+4. Disables the old static Ground sprite
+5. Starts enemy spawning after level is ready
+
+Added `autoStart` flag to EnemySpawner (set to false in scene). GameplayInitializer controls spawn timing.
+GameplayInitializer GameObject added to Gameplay scene with all 4 district references and EnemySpawner reference.
 
 - [ ] **Step 4: Test** — verify generated levels are playable, rooms are connected, walls block movement, enemies spawn in rooms
 

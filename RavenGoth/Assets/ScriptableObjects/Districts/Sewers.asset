@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f884954ccce94dd5b20419cd13fc9341, type: 3}
+  m_Name: Sewers
+  m_EditorClassIdentifier: Assembly-CSharp::DistrictData
+  districtName: Sewers
+  description: Flooded tunnels beneath the streets. Narrow paths, swarm enemies.
+  floorTile: {fileID: 11400000, guid: 71ec24d002af456788108ca90371595a, type: 2}
+  wallTile: {fileID: 11400000, guid: 95ac7ac6d5e04a8c8dca3caed7da7a07, type: 2}
+  decorTile: {fileID: 0}
+  ambientColor: {r: 0.08, g: 0.15, b: 0.1, a: 1}
+  fogColor: {r: 0.05, g: 0.1, b: 0.07, a: 1}
+  minRooms: 8
+  maxRooms: 14
+  roomSizeMin: {x: 5, y: 5}
+  roomSizeMax: {x: 10, y: 10}
+  corridorWidth: 2
+  districtEnemies:
+  - {fileID: 11400000, guid: 900ebc0c09934750a67986f0d01806ac, type: 2}
+  - {fileID: 11400000, guid: e0e041c3b45b462eab0a6a32ee42fa22, type: 2}
+  baseBudgetPerRoom: 10
+  propPrefabs: []
+  propDensity: 0.02
