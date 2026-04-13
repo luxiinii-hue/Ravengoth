@@ -40,3 +40,6 @@ __pycache__/
 
 # Tool outputs
 tools/__pycache__/
+
+# Claude Code - per-machine local settings
+.claude/settings.local.json
