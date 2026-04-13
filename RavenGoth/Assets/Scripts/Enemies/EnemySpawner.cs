@@ -53,6 +53,15 @@ public class EnemySpawner : MonoBehaviour
             var wave = waves[_currentWaveIndex];
             OnWaveStarted?.Invoke(_currentWaveIndex + 1);
 
+            // Wave announcement cinematic: brief time slow + camera zoom pulse
+            var cam = FindFirstObjectByType<CameraController>();
+            if (cam != null) cam.ZoomPulse(0.4f, 0.5f);
+
+            // Brief dramatic time slow for wave announcement
+            Time.timeScale = 0.5f;
+            yield return new WaitForSecondsRealtime(0.4f);
+            Time.timeScale = 1f;
+
             yield return StartCoroutine(SpawnWave(wave));
 
             // Wait for wave duration or all enemies dead
@@ -64,6 +73,12 @@ public class EnemySpawner : MonoBehaviour
             }
 
             OnWaveCleared?.Invoke(_currentWaveIndex + 1);
+            GameFeel.OnWaveCleared();
+
+            // Wave clear SFX
+            if (AudioManager.Instance != null && AudioManager.Instance.Data != null)
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.Data.waveAnnounce);
+
             _currentWaveIndex++;
 
             yield return new WaitForSeconds(3f);

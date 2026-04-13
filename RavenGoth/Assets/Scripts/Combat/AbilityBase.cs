@@ -46,6 +46,7 @@ public abstract class AbilityBase : MonoBehaviour
     {
         if (!IsReady) return false;
         if (!character.IsAlive) return false;
+        if (!CanExecute()) return false;
 
         // Check resource cost
         if (abilityData.resourceCost > 0f && !character.TrySpendResource(abilityData.resourceCost))
@@ -61,6 +62,11 @@ public abstract class AbilityBase : MonoBehaviour
         _cooldownRemaining = abilityData.cooldown;
         return true;
     }
+
+    /// <summary>
+    /// Override to add custom activation conditions (e.g. rage requirement).
+    /// </summary>
+    protected virtual bool CanExecute() => true;
 
     /// <summary>
     /// Override to implement the ability's actual effect.

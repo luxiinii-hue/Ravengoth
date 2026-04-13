@@ -8,9 +8,21 @@ public class CharacterBase : MonoBehaviour
 {
     [SerializeField] private CharacterData characterData;
 
-    public float CurrentHealth { get; private set; }
+    [Header("Runtime (read-only)")]
+    [SerializeField] private float _currentHealth;
+    [SerializeField] private float _currentResource;
+
+    public float CurrentHealth
+    {
+        get => _currentHealth;
+        private set => _currentHealth = value;
+    }
     public float MaxHealth => characterData.maxHealth;
-    public float CurrentResource { get; private set; }
+    public float CurrentResource
+    {
+        get => _currentResource;
+        private set => _currentResource = value;
+    }
     public float MaxResource => characterData.maxResource;
     public ResourceType ResourceType => characterData.resourceType;
     public CharacterData Data => characterData;

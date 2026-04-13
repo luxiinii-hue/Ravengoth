@@ -4,12 +4,16 @@ using UnityEngine.Tilemaps;
 /// <summary>
 /// Coordinates Gameplay scene startup: creates Grid/Tilemaps,
 /// generates the level, positions the player, then starts enemy spawning.
+/// Also initializes HUD, audio, and damage number systems.
 /// Add this to an empty GameObject in the Gameplay scene.
 /// </summary>
 public class GameplayInitializer : MonoBehaviour
 {
     [SerializeField] private DistrictData[] districts;
     [SerializeField] private EnemySpawner enemySpawner;
+
+    [Header("UI")]
+    [SerializeField] private HUDManager hudManager;
 
     [Header("Level Size")]
     [SerializeField] private Vector2Int levelSize = new Vector2Int(80, 80);
@@ -85,9 +89,17 @@ public class GameplayInitializer : MonoBehaviour
         var ground = GameObject.Find("Ground");
         if (ground != null) ground.SetActive(false);
 
+        // Initialize HUD
+        if (hudManager != null)
+            hudManager.Initialize(playerTransform.gameObject, enemySpawner);
+
         // Start enemy spawning
         if (enemySpawner != null)
             enemySpawner.StartSpawning(playerTransform);
+
+        // Play battle music
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayBattleMusic();
 
         if (GameManager.Instance != null)
             GameManager.Instance.SetState(GameManager.GameState.Gameplay);

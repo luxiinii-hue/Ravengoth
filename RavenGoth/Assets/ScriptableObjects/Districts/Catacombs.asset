@@ -28,5 +28,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 900ebc0c09934750a67986f0d01806ac, type: 2}
   - {fileID: 11400000, guid: 15fd21eff41d458794dfe4623ced5eb2, type: 2}
   baseBudgetPerRoom: 6
-  propPrefabs: []
+  propSprites:
+  - {fileID: 21300000, guid: 144ea082142c4d9d9b58b60ffe952408, type: 3}
+  - {fileID: 21300000, guid: e997c099e5a94010af73b2fe9aa3316e, type: 3}
+  - {fileID: 21300000, guid: 5ec979985a1743c68b3255a448c6b614, type: 3}
   propDensity: 0.04

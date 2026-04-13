@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824c03666c92e848831d5650969797a, type: 3}
+  m_Name: Raawr_Data
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterName: "Raa(w)r"
+  portrait: {fileID: 21300000, guid: 7540e530231abc44ebd4b44ef2a38bfd, type: 3}
+  gameplaySprite: {fileID: 21300000, guid: 7540e530231abc44ebd4b44ef2a38bfd, type: 3}
+  moveSpeed: 4.5
+  dashSpeed: 14
+  dashDuration: 0.18
+  dashCooldown: 1.2
+  maxHealth: 150
+  healthRegenPerSecond: 1.5
+  resourceType: 2
+  maxResource: 100
+  resourceRegenPerSecond: 5
+  autoAttackDamage: 18
+  autoAttackRate: 2.2
+  autoAttackProjectileSpeed: 0
+  autoAttackRange: 1.8

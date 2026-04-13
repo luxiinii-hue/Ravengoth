@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(cd:*)",
+      "Bash(exiftool:*)",
+      "Skill(generate-image)",
+      "Bash(python tools/generate_batch.py)",
+      "Bash(grep -h \"^guid:\" RavenGoth/Assets/Art/Tiles/Districts/*.meta)",
+      "Bash(while read:*)",
+      "Bash(do echo:*)",
+      "Bash(done)",
+      "Bash(python tools/create_districts.py)",
+      "Bash(ffprobe -hide_banner -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,sample_rate,channels,bit_rate -of compact \"C:/Users/Joakim/Documents/Codelabs/Ravengoth/Potential Assets/audio/Break Their Will.mp3\")",
+      "Bash(ffprobe -hide_banner -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,sample_rate,channels,bit_rate -of compact \"C:/Users/Joakim/Documents/Codelabs/Ravengoth/Potential Assets/audio/break_their_will.ogg\")"
+    ]
+  }
+}

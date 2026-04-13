@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: CathedralApproach
   m_EditorClassIdentifier: Assembly-CSharp::DistrictData
   districtName: Cathedral Approach
-  description: The grand avenue leading to the central cathedral. Elite enemies guard the path.
+  description: The grand avenue leading to the central cathedral. Elite enemies guard
+    the path.
   floorTile: {fileID: 11400000, guid: ebd426ff9f5249a1b4216c60a756e139, type: 2}
   wallTile: {fileID: 11400000, guid: 4d0b2493a4844177951c733bbdcc9267, type: 2}
   decorTile: {fileID: 0}
@@ -29,5 +30,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 15fd21eff41d458794dfe4623ced5eb2, type: 2}
   - {fileID: 11400000, guid: e0e041c3b45b462eab0a6a32ee42fa22, type: 2}
   baseBudgetPerRoom: 12
-  propPrefabs: []
+  propSprites:
+  - {fileID: 21300000, guid: 479e96da671646ceb7a80f39ee470641, type: 3}
+  - {fileID: 21300000, guid: 5fe0444b08e944cfbab64e66ad0b62a4, type: 3}
+  - {fileID: 21300000, guid: b6382f4d0a2643239bb53899649d9208, type: 3}
+  - {fileID: 21300000, guid: 069114afd82f4d35bb8aa34445b18416, type: 3}
+  - {fileID: 21300000, guid: 3fa98211191548f18035f89f901fbf5e, type: 3}
   propDensity: 0.03

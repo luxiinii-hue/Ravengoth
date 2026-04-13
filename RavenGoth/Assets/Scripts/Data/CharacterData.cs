@@ -36,6 +36,7 @@ public class CharacterData : ScriptableObject
 
 public enum ResourceType
 {
+    None,
     Mana,
     Energy,
     Rage

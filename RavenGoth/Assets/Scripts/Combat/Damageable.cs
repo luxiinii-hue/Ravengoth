@@ -38,6 +38,21 @@ public class Damageable : MonoBehaviour
 
         OnDamageReceived?.Invoke(info);
 
+        // Floating damage numbers
+        if (DamageNumbers.Instance != null)
+        {
+            var numType = (team == Team.Player)
+                ? DamageNumberType.PlayerDamage
+                : DamageNumberType.Normal;
+            DamageNumbers.Instance.Spawn(transform.position, info.Amount, numType);
+        }
+
+        // Player hit game feel
+        if (team == Team.Player)
+        {
+            GameFeel.OnPlayerHit();
+        }
+
         // Handle lifesteal: heal the source
         if (info.LifestealRatio > 0f && info.Source != null)
         {
@@ -45,6 +60,13 @@ public class Damageable : MonoBehaviour
             if (sourceChar != null)
             {
                 sourceChar.Heal(info.Amount * info.LifestealRatio);
+
+                // Show heal number on source
+                if (DamageNumbers.Instance != null)
+                {
+                    DamageNumbers.Instance.Spawn(info.Source.transform.position,
+                        info.Amount * info.LifestealRatio, DamageNumberType.Heal);
+                }
             }
         }
     }

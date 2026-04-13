@@ -581,7 +581,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &547530008
 Transform:
   m_ObjectHideFlags: 0
@@ -1586,8 +1586,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000002}
   - component: {fileID: 2000000003}
+  - component: {fileID: 2000000002}
   m_Layer: 0
   m_Name: GameplayInitializer
   m_TagString: Untagged
@@ -1605,7 +1605,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6997b3ccc87c43a0a224e282b33826fc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayInitializer
   districts:
   - {fileID: 11400000, guid: 6258eea6d7484ed2bb917582f40033b8, type: 2}

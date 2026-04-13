@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98d270ab6de74f349be3353bc9918da5, type: 3}
+  m_Name: Raawr_R_BloodFrenzy
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityData
+  abilityName: Blood Frenzy
+  description: Requires 100 rage. Massive attack speed and lifesteal buff. Rage drops to 35 when frenzy ends.
+  icon: {fileID: 0}
+  cooldown: 25
+  resourceCost: 0
+  damage: 0
+  radius: 0
+  duration: 7
+  range: 0
+  slowPercent: 0
+  slowDuration: 0
+  healthCostPercent: 0

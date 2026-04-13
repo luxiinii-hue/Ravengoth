@@ -10,6 +10,25 @@ Ravengoth is a **top-down 2D mob blaster** (Vampire Survivors / LoL Swarm style)
 - **Language:** C#
 - **Project Location:** `RavenGoth/` is the Unity project root
 
+## Commands
+
+Unity projects don't have npm-style build commands. Workflows:
+
+- **Open project:** Open `RavenGoth/` in Unity Hub. Editor version must match `RavenGoth/ProjectSettings/ProjectVersion.txt` (currently `6000.3.11f1`).
+- **Validate C# compiles without Unity:** `cd RavenGoth && dotnet build Assembly-CSharp.csproj` — Unity must have opened the project at least once to generate the .csproj. No .sln exists; target the .csproj directly.
+- **Run the game:** Open Unity → load `Assets/Scenes/Camp.unity` or `Gameplay.unity` → Play (Ctrl+P). MainMenu scene does not exist yet.
+- **"Feature complete" means playtested.** C# compiling ≠ feature working. UI/VFX/audio require inspector wiring and in-editor playtest before claiming done.
+
+## Specialized Agents
+
+This project has custom sub-agents in `.claude/agents/` for recurring specialized work. **Delegate to them instead of doing the work inline** — they carry project-specific knowledge and isolate context.
+
+- **`asset-pipeline`** — Generating, processing, and importing game sprites. Owns `tools/generate_prop.py` and the full Replicate → rembg → ImageMagick → Unity `Art/` flow. Dispatch for any new sprite request, batch generation, or asset import task.
+- **`plan-tracker`** — Keeping `Plans/STATUS.md` and plan-file checkboxes in sync with code state. Dispatch after a work chunk lands, or when a phase-status claim needs verification. Flags drift; does not silently fix it.
+- **`unity-wiring-guide`** — Read-only agent that produces step-by-step "GameObject → Component → Field → Value" wiring checklists for scripts needing Unity Editor setup. Dispatch when code compiles but the feature needs inspector references assigned.
+
+Each agent has a tight scope. Do not repurpose `asset-pipeline` to write C#, do not ask `plan-tracker` to design features, do not expect `unity-wiring-guide` to modify files. If the work doesn't match a scope, do it inline in the main context.
+
 ## Available CLI Tools
 
 ### Image & Asset Processing
@@ -41,7 +60,7 @@ Ravengoth is a **top-down 2D mob blaster** (Vampire Survivors / LoL Swarm style)
 
 ```
 Ravengoth/
-├── Plans/                    # Game design documents (Mainplan.md, Starting characters.txt)
+├── Plans/                    # Game design docs + implementation plans (master plan, phases 01-08)
 ├── Potential Assets/         # Raw/source assets (NOT imported into Unity directly)
 ├── RavenGoth/                # Unity project
 │   └── Assets/
@@ -53,42 +72,32 @@ Ravengoth/
 │       │   ├── Environment/  # Buildings/, Props/ (City/, Catacomb/, Sewer/, Interior/ — 21 total), Campsite/, Ents/, Vegetation/, Graveyard/ (15 gothic backgrounds)
 │       │   ├── Pickups/      # 25 sprites: Coin, Experience, potions, loot drops, gems, keys, chest
 │       │   └── Icons/        # UI/ (16 + Bars/ with 278 gothic-recolored HUD elements), Skills/ (100), TalentTree/ (75 gothic-themed)
-│       ├── Audio/            # Music/ (9 tracks), SFX/ (17 effects)
+│       ├── Audio/            # Music/ (4 tracks), SFX/ (17 effects)
 │       ├── Fonts/            # 15 TTF fonts (alagard for gothic headings)
 │       ├── Scripts/          # C# scripts organized by system
-│       │   ├── Core/         # GameManager, InputManager, CameraController, SceneLoader
-│       │   ├── Characters/   # PlayerController, CharacterBase, Raawr/, Aiza/
-│       │   ├── Combat/       # Projectile, AbilityBase, AbilitySystem, Damageable, AreaOfEffect, StatusEffect
-│       │   ├── Enemies/      # EnemyBase, EnemyAI, ContactDamage, EnemySpawner
+│       │   ├── Core/         # GameManager, InputManager, CameraController (shake + zoom pulse), SceneLoader, AudioManager, GameFeel, CharacterActivator, AmbientParticles
+│       │   ├── Characters/   # PlayerController (squash-stretch, hit react, dash VFX), CharacterBase, Raawr/ (4 abilities + RagePassive), Aiza/ (4 abilities + StarDustPassive)
+│       │   ├── Combat/       # Projectile (trail + impact VFX), AbilityBase, AbilitySystem, Damageable (damage numbers + lifesteal), AreaOfEffect, StatusEffect, AbilityVFX (Spawn/Flash/Expand), DeathEffect, DashAfterimage, PickupItem (collection burst), LootDropper
+│       │   ├── Enemies/      # EnemyBase (spawn anim, knockback, death VFX), EnemyAI, ContactDamage, EnemySpawner (wave cinematics)
 │       │   ├── Camp/         # CampManager, CampBuilding, CharacterSelect, SkillTreeManager
 │       │   ├── Level/        # LevelGenerator (BSP), PropPlacer, DistrictManager
-│       │   ├── UI/           # (not yet implemented)
-│       │   └── Data/         # CharacterData, AbilityData, ProjectileData, EnemyData, WaveData, GameProgressData, SkillTreeData
+│       │   ├── UI/           # HealthBar, AbilityCooldownUI, WaveIndicator, HUDManager (+ vignette driver), ScreenFlash (+ low-health vignette), DamageNumbers, PauseMenu, GameOverScreen, MainMenuController
+│       │   └── Data/         # CharacterData, AbilityData, ProjectileData, EnemyData, WaveData, GameProgressData, SkillTreeData, AudioData
 │       ├── ScriptableObjects/ # Data assets (Characters/, Abilities/, Enemies/, SkillTree/)
 │       ├── Prefabs/          # Characters/, Enemies/, Projectiles/, Effects/, Environment/
 │       ├── Animations/       # Characters/, Effects/
-│       ├── Scenes/           # MainMenu, Camp, Gameplay
+│       ├── Scenes/           # Camp, Gameplay (MainMenu scene not yet created)
 │       └── Resources/        # Runtime-loaded assets
 ├── Generated Props/          # AI-generated assets (Replicate output, raw + processed)
-├── docs/superpowers/plans/   # Implementation plans (see below)
 └── tools/                    # Python processing scripts (temporary)
 ```
 
 ## Implementation Plans
 
-Located in `docs/superpowers/plans/`. Read the master plan first for the full picture.
+`Plans/` contains the master plan, 8 phase-specific implementation plans, and `STATUS.md` (the canonical progress tracker).
 
-| Phase | File | Status |
-|-------|------|--------|
-| Master | `2026-03-13-ravengoth-master-plan.md` | Architecture, dependencies, design decisions |
-| 01 | `2026-03-13-01-asset-pipeline.md` | **COMPLETE** — 1,286+ assets imported (incl. 64x64 tiles, talent tree icons) |
-| 02 | `2026-03-13-02-core-movement.md` | **COMPLETE** — WASD, dash, camera follow, sprite flip, idle anim |
-| 03 | `2026-03-13-03-combat-foundation.md` | **COMPLETE** — Projectiles (kinematic), auto-attack, abilities, damage pipeline |
-| 04 | `2026-03-13-04-characters.md` | **COMPLETE** — Both characters wired and tested in editor |
-| 05 | `2026-03-13-05-enemy-system.md` | **COMPLETE** — 4 enemy types, 5 waves, point-budget spawning, soft collision |
-| 06 | `2026-03-13-06-camp-hub.md` | **IN PROGRESS** — Scripts + scene created, building clicks work. Remaining: Enter Battle flow, full Camp↔Gameplay loop, UI polish |
-| 07 | `2026-03-13-07-level-generation.md` | **COMPLETE** — BSP level gen, 4 districts with themed tiles, prop placement, wall colliders, enemy spawn integration |
-| 08 | `2026-03-13-08-ui-polish.md` | Not started — HUD, menus, audio, VFX, game feel. Art assets prepared: 278 gothic-recolored UI bar/cooldown/frame sprites, 15 graveyard environment pieces, 23 pickup/loot sprites |
+- **Start here:** `Plans/2026-03-13-ravengoth-master-plan.md` — architecture, phase dependencies, design rationale.
+- **Current status:** `Plans/STATUS.md` — always check this before assuming any phase is done. Do not duplicate phase status in this file; it will drift.
 
 ## Starting Characters
 

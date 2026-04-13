@@ -12,11 +12,24 @@ public class TendrilPull : AbilityBase
     [SerializeField] private float lineWidth = 1f;
     [SerializeField] private float stunDuration = 0.5f;
 
+    [Header("VFX")]
+    [SerializeField] private Sprite tendrilSprite; // Effects/Raawr/Abilities/TendrilPull
+
     protected override void Execute()
     {
         Vector2 origin = transform.position;
         Vector2 direction = (InputManager.Instance.AimWorldPosition - transform.position).normalized;
         float range = abilityData.range;
+
+        // Tendril line VFX — stretched sprite along the pull direction
+        if (tendrilSprite != null)
+        {
+            SpawnTendrilVisual(origin, direction, range);
+        }
+
+        // SFX
+        if (AudioManager.Instance != null && AudioManager.Instance.Data != null)
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.Data.tendrilPull);
 
         // Raycast-style: find all enemies along the line
         RaycastHit2D[] hits = Physics2D.BoxCastAll(
@@ -49,8 +62,30 @@ public class TendrilPull : AbilityBase
                 }
             }
         }
+    }
 
-        // TODO: Tendril VFX along the line
+    private void SpawnTendrilVisual(Vector2 origin, Vector2 direction, float range)
+    {
+        // Create a stretched sprite along the line that fades quickly
+        var tendrilObj = new GameObject("TendrilVFX");
+        Vector2 midpoint = origin + direction * (range * 0.5f);
+        tendrilObj.transform.position = midpoint;
+
+        // Rotate to face the direction
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        tendrilObj.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+        // Stretch along X to cover the range
+        tendrilObj.transform.localScale = new Vector3(range, lineWidth * 1.5f, 1f);
+
+        var sr = tendrilObj.AddComponent<SpriteRenderer>();
+        sr.sprite = tendrilSprite;
+        sr.color = new Color(0.6f, 0.15f, 0.3f, 0.7f);
+        sr.sortingOrder = 4;
+
+        // Fade and destroy
+        var fader = tendrilObj.AddComponent<SpriteFader>();
+        fader.Init(0.35f);
     }
 
     private IEnumerator PullEnemy(Transform enemy)

@@ -2,6 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// A projectile that moves in a direction, damages enemies on contact, and returns to pool.
+/// Leaves a fading sprite trail for visual richness.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
 public class Projectile : MonoBehaviour
@@ -15,11 +16,20 @@ public class Projectile : MonoBehaviour
     private SpriteRenderer _spriteRenderer;
     private CircleCollider2D _collider;
 
+    private float _speed;
+
+    [Header("Impact VFX")]
+    [SerializeField] private Sprite[] impactFrames;
+
+    // Trail state
+    private float _trailTimer;
+    private const float TrailInterval = 0.04f;
+    private const float TrailLifetime = 0.15f;
+
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        _rb.gravityScale = 0f;
-        _rb.freezeRotation = true;
+        _rb.bodyType = RigidbodyType2D.Kinematic;
 
         _collider = GetComponent<CircleCollider2D>();
         _collider.isTrigger = true;
@@ -34,6 +44,7 @@ public class Projectile : MonoBehaviour
         _owner = owner;
         _lifetimeRemaining = data.lifetime;
         _piercesRemaining = data.pierceCount;
+        _trailTimer = 0f;
 
         _collider.radius = data.size;
 
@@ -48,7 +59,7 @@ public class Projectile : MonoBehaviour
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
-        _rb.linearVelocity = _direction * data.speed;
+        _speed = data.speed;
     }
 
     private void Update()
@@ -57,7 +68,39 @@ public class Projectile : MonoBehaviour
         if (_lifetimeRemaining <= 0f)
         {
             ReturnToPool();
+            return;
         }
+
+        // Kinematic movement — passes through solid colliders, only triggers detect hits
+        transform.Translate(_direction * _speed * Time.deltaTime, Space.World);
+
+        // Fading sprite trail
+        _trailTimer += Time.deltaTime;
+        if (_trailTimer >= TrailInterval && _spriteRenderer != null && _spriteRenderer.sprite != null)
+        {
+            _trailTimer -= TrailInterval;
+            SpawnTrailGhost();
+        }
+    }
+
+    private void SpawnTrailGhost()
+    {
+        var ghost = new GameObject("ProjectileTrail");
+        ghost.transform.position = transform.position;
+        ghost.transform.rotation = transform.rotation;
+        ghost.transform.localScale = transform.localScale * 0.8f;
+
+        var sr = ghost.AddComponent<SpriteRenderer>();
+        sr.sprite = _spriteRenderer.sprite;
+        sr.sortingOrder = _spriteRenderer.sortingOrder - 1;
+        sr.color = new Color(
+            _spriteRenderer.color.r,
+            _spriteRenderer.color.g,
+            _spriteRenderer.color.b,
+            0.4f);
+
+        var fader = ghost.AddComponent<SpriteFader>();
+        fader.Init(TrailLifetime);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -80,6 +123,12 @@ public class Projectile : MonoBehaviour
 
         damageable.ReceiveDamage(damageInfo);
 
+        // Impact VFX at hit position
+        if (impactFrames != null && impactFrames.Length > 0)
+        {
+            AbilityVFX.Spawn(impactFrames, transform.position, fps: 20f, scale: 0.6f);
+        }
+
         if (_piercesRemaining <= 0)
         {
             ReturnToPool();
@@ -92,7 +141,6 @@ public class Projectile : MonoBehaviour
 
     private void ReturnToPool()
     {
-        _rb.linearVelocity = Vector2.zero;
         ProjectilePool.Instance.Return(this);
     }
 }

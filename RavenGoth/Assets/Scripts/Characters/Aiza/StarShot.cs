@@ -10,6 +10,9 @@ public class StarShot : AbilityBase
     [SerializeField] private ProjectileData starProjectileData;
     [SerializeField] private GameObject impactEffectPrefab;
 
+    [Header("VFX")]
+    [SerializeField] private Sprite[] explosionFrames; // Effects/Aiza/StarShot/StarShot_Q_0-9
+
     private StarDustPassive _starDust;
 
     protected override void Awake()
@@ -23,6 +26,10 @@ public class StarShot : AbilityBase
         Vector2 origin = transform.position;
         Vector2 target = InputManager.Instance.AimWorldPosition;
         Vector2 direction = (target - origin).normalized;
+
+        // SFX
+        if (AudioManager.Instance != null && AudioManager.Instance.Data != null)
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.Data.starShot);
 
         // Fire a projectile that explodes on hit
         var proj = ProjectilePool.Instance.Get(
@@ -39,7 +46,8 @@ public class StarShot : AbilityBase
             abilityData.radius,
             abilityData.slowPercent,
             abilityData.slowDuration,
-            gameObject);
+            gameObject,
+            explosionFrames);
     }
 }
 
@@ -53,15 +61,18 @@ public class StarShotExplosion : MonoBehaviour
     private float _slowPercent;
     private float _slowDuration;
     private GameObject _owner;
+    private Sprite[] _vfxFrames;
     private bool _initialized;
 
-    public void Initialize(float damage, float radius, float slowPercent, float slowDuration, GameObject owner)
+    public void Initialize(float damage, float radius, float slowPercent, float slowDuration,
+        GameObject owner, Sprite[] vfxFrames = null)
     {
         _damage = damage;
         _radius = radius;
         _slowPercent = slowPercent;
         _slowDuration = slowDuration;
         _owner = owner;
+        _vfxFrames = vfxFrames;
         _initialized = true;
     }
 
@@ -89,6 +100,13 @@ public class StarShotExplosion : MonoBehaviour
                 statusEffects.ApplyEffect(
                     StatusEffectManager.EffectType.Slow, _slowPercent, _slowDuration);
             }
+        }
+
+        // Explosion VFX — animated star burst at impact point
+        if (_vfxFrames != null && _vfxFrames.Length > 0)
+        {
+            AbilityVFX.Spawn(_vfxFrames, transform.position, fps: 18f,
+                scale: _radius * 0.8f, sortingOrder: 6);
         }
 
         _initialized = false;

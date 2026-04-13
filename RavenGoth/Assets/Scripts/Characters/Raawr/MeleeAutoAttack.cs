@@ -11,14 +11,19 @@ public class MeleeAutoAttack : MonoBehaviour
     [SerializeField] private float arcDegrees = 120f;
     [SerializeField] private float lifestealRatio = 0.10f; // 10% base
 
+    [Header("VFX")]
+    [SerializeField] private Sprite swipeSprite; // Effects/Raawr/Abilities/MeleeSwipe
+
     private CharacterBase _character;
     private StatusEffectManager _statusEffects;
+    private RagePassive _rage;
     private float _attackTimer;
 
     private void Awake()
     {
         _character = GetComponent<CharacterBase>();
         _statusEffects = GetComponent<StatusEffectManager>();
+        _rage = GetComponent<RagePassive>();
     }
 
     private void Update()
@@ -26,6 +31,12 @@ public class MeleeAutoAttack : MonoBehaviour
         if (!_character.IsAlive) return;
 
         float attackRate = _character.Data.autoAttackRate;
+
+        // Rage attack speed bonus
+        if (_rage != null)
+            attackRate *= _rage.AttackSpeedFromRage;
+
+        // Status effect attack speed bonus (e.g. Blood Frenzy)
         if (_statusEffects != null)
             attackRate *= _statusEffects.AttackSpeedMultiplier;
 
@@ -62,6 +73,22 @@ public class MeleeAutoAttack : MonoBehaviour
             target.ReceiveDamage(damageInfo);
         }
 
-        // TODO: Play swipe VFX/animation
+        // Swipe VFX — flash the swipe sprite in the attack direction
+        if (swipeSprite != null)
+        {
+            Vector3 vfxPos = transform.position + (Vector3)(forward * swipeRadius * 0.5f);
+            AbilityVFX.SpawnFlash(swipeSprite, vfxPos, 0.15f, 1.5f,
+                new Color(0.9f, 0.2f, 0.15f, 0.7f), 4);
+        }
+
+        // SFX
+        if (AudioManager.Instance != null && AudioManager.Instance.Data != null)
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.Data.meleeSwipe, 0.15f);
+
+        // Build rage on hit
+        if (hits.Count > 0 && _rage != null)
+        {
+            _rage.OnDealtDamage();
+        }
     }
 }

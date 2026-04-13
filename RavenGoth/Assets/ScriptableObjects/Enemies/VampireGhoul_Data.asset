@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133a4b96c06640b78ce65846cc74fd4a, type: 3}
+  m_Name: VampireGhoul_Data
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Ghoul
+  sprite: {fileID: 21300000, guid: 5be14e1bcb99c5e4b8fbd24fb96ccfcc, type: 3}
+  maxHealth: 80
+  moveSpeed: 1.8
+  contactDamage: 18
+  attackCooldown: 1.2
+  spawnCost: 3
+  minWaveLevel: 3
+  xpReward: 15
+  goldReward: 3
+  behaviorType: 0
+  detectionRange: 12
+  attackRange: 1

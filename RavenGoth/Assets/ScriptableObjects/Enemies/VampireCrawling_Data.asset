@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133a4b96c06640b78ce65846cc74fd4a, type: 3}
+  m_Name: VampireCrawling_Data
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Crawler
+  sprite: {fileID: 21300000, guid: 94b13ae07653ae34ca7ecde9422d7545, type: 3}
+  maxHealth: 18
+  moveSpeed: 4.5
+  contactDamage: 6
+  attackCooldown: 0.8
+  spawnCost: 1
+  minWaveLevel: 2
+  xpReward: 3
+  goldReward: 0.5
+  behaviorType: 3
+  detectionRange: 20
+  attackRange: 0.6
